@@ -13,3 +13,21 @@
 //-                 .card 
 //-                     h2.card__name #{contact.properties.firstname}  #{contact.properties.lastname}
 //-                     p.card__email #{contact.properties.email}
+
+
+
+
+
+doctype html
+html 
+     head 
+         title= `${title}`
+         meta(name="viewport" content="width=device-width, initial-scale=1")
+         link(rel="stylesheet", href="/css/style.css")
+     body    
+         h1 Aliens
+         .cards 
+             each alien in data
+                 .card 
+                     h2.card__name #{alien.properties.firstname}  #{alien.properties.lastname}
+                     p.card__email #{alien.properties.email}
