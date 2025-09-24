@@ -41,9 +41,38 @@ const aliens = 'https://api.hubspot.com/crm/v3/objects/2-50486980?properties=nam
 
 // * Code for Route 2 goes here
 
+
+app.get('/update-cobj', (req, res) => {
+    res.render('updates', { title: 'Update Custom Object Form | Integrating With HubSpot I Practicum' });
+});
+
 // TODO: ROUTE 3 - Create a new app.post route for the custom objects form to create or update your custom object data. Once executed, redirect the user to the homepage.
 
 // * Code for Route 3 goes here
+
+
+app.post('/update-cobj', async (req, res) => {
+    const newAlien = {
+        properties: {
+            "name": req.body.name,
+            "origin": req.body.origin,
+            "danger_class": req.body.danger_class
+        }
+    };
+
+    const createAlienUrl = 'https://api.hubspot.com/crm/v3/objects/2-50486980';
+    const headers = {
+        Authorization: `Bearer ${PRIVATE_APP_ACCESS}`,
+        'Content-Type': 'application/json'
+    };
+
+    try {
+        await axios.post(createAlienUrl, newAlien, { headers });
+        res.redirect('/');
+    } catch (err) {
+        console.error(err);
+    }
+});
 
 /** 
 * * This is sample code to give you a reference for how you should structure your calls. 

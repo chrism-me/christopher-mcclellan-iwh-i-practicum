@@ -4,6 +4,7 @@ body {
     font-family: 'Roboto', sans-serif;
     margin: 0;
     padding: 3rem;
+    
 }
 
 table td {padding: .5rem 1rem; border: solid 1px #ccc;}
@@ -16,6 +17,7 @@ label, input {
 
 input[type="text"] {
     padding: .25rem;
+    margin-bottom: 1rem;
 }
 
 input[type="submit"] {

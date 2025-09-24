@@ -1,0 +1,26 @@
+// views/updates.pug
+
+doctype html
+html
+  head
+    title= title
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    link(rel="stylesheet", href="/css/style.css")
+  body
+    a(href="/") Return to the homepage
+
+    h1 Add an Alien
+
+    // The form's action sends the data to the POST route
+    form(method="POST" action="/update-cobj")
+      div.form-field
+        label(for="name") Name:
+        input(type="text" name="name" required)
+      div.form-field
+        label(for="origin") Origin:
+        input(type="text" name="origin")
+      div.form-field
+        label(for="danger_class") Danger Class (Must be a Number):
+        input(type="text" name="danger_class")
+      
+      button(type="submit") Save
