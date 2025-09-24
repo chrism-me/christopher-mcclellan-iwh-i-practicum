@@ -1,0 +1,23 @@
+doctype html
+html
+  head
+    title= `${title}`
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    link(rel="stylesheet", href="/css/style.css")
+  body
+    h1 Aliens
+    
+    a(href="/update-cobj") Add/Update This Table
+    
+    table.table
+      thead
+        tr
+          th Name
+          th Origin
+          th Email
+      tbody
+        each alien in data
+          tr
+            td= alien.properties.name
+            td= alien.properties.origin
+            td= alien.properties.danger_class
